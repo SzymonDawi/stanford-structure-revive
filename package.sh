@@ -45,7 +45,9 @@ Darwin)
     for bin in "$STAGE/bin/structure" "$STAGE/library/neighbor/neighbor"; do
       codesign --force --options runtime --timestamp --sign "$MACOS_SIGN_IDENTITY" "$bin"
     done
-    SIGN_ARGS=(--mac-sign --mac-app-image-sign-identity "$MACOS_SIGN_IDENTITY")
+    # jpackage (JDK 21) takes only the "Name (TEAMID)" part and prepends
+    # "Developer ID Application: " itself.
+    SIGN_ARGS=(--mac-sign --mac-signing-key-user-name "${MACOS_SIGN_IDENTITY#Developer ID Application: }")
     [ -n "${MACOS_KEYCHAIN:-}" ] && SIGN_ARGS+=(--mac-signing-keychain "$MACOS_KEYCHAIN")
   fi
 
