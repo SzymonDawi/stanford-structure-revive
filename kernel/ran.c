@@ -118,8 +118,10 @@ void Randomize(int RANDOMIZE, int *seed)
     *seed = (int)time(NULL);
   srand(*seed);
   outfile = fopen("seed.txt", "a");
-  fprintf(outfile, "%i\n", *seed);
-  fclose(outfile);
+  if (outfile != NULL) {   /* working dir may be read-only */
+    fprintf(outfile, "%i\n", *seed);
+    fclose(outfile);
+  }
   /*  srand((int) time(NULL) );  */
 }
 /*-------------------------------------*/

@@ -133,7 +133,7 @@ public class TreePlotManager extends JApplet implements ActionListener,
 
 		// could be a portability issue ##portable##
 		// plotFile = "library/neighbor/plots/"+pieces[pieces.length-1];
-		plotFile = "library/neighbor/plots/" + plotString;
+		plotFile = new File(Util.AppPaths.plotsDir(), plotString).getPath();
 
 		// plotFile =
 		// System.getProperty("user.dir")+fileSep+"library"+fileSep+"neighbor"+fileSep+"plots"+fileSep+pieces[pieces.length-1];
@@ -158,8 +158,8 @@ public class TreePlotManager extends JApplet implements ActionListener,
 	}
 	
 	public boolean canWrite() {
-		File path = new File(System.getProperty("user.dir"), "/library/neighbor/plots/");
-		return path.canWrite();
+		Util.AppPaths.neighborWorkDir(); // creates the plots folder if needed
+		return Util.AppPaths.plotsDir().canWrite();
 	}
 
 	public Integer getK(String paramset, String filename) {
@@ -215,8 +215,8 @@ public class TreePlotManager extends JApplet implements ActionListener,
 				// FileWriter fOUTstream = new
 				// FileWriter("./library/neighbor/plots/infile");
 				// System.out.println(userDir+"/library/neighbor/plots/infile");
-				FileWriter fOUTstream = new FileWriter(userDir
-						+ "/library/neighbor/plots/infile");
+				FileWriter fOUTstream = new FileWriter(new File(
+						Util.AppPaths.plotsDir(), "infile"));
 
 				BufferedWriter out = new BufferedWriter(fOUTstream);
 
@@ -289,8 +289,11 @@ public class TreePlotManager extends JApplet implements ActionListener,
 			// System.getProperty("file.separator") + "data";
 			// System.out.println("Data Folder = " + dataFolder);
 
-			proc = Runtime.getRuntime().exec(
-					"library/neighbor/neighbor " + plotFileName);
+			// neighbor reads/writes library/neighbor/... relative to its
+			// working directory, so run it inside the writable data folder.
+			proc = new ProcessBuilder(Util.AppPaths.neighbor(), plotFileName)
+					.directory(Util.AppPaths.neighborWorkDir())
+					.redirectErrorStream(true).start();
 			// proc =
 			// Runtime.getRuntime().exec(userDir+fileSep+"library"+fileSep+"neighbor"+fileSep+"neighbor "+resultFile);
 
