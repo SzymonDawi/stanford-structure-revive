@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-14, ubuntu-24.04] # macos-14 = Apple Silicon; Mac programs are built universal
+        os: [macos-15, ubuntu-24.04] # macos-15 = Apple Silicon (macos-14 was retired Nov 2026); Mac programs are built universal
     runs-on: ${{ matrix.os }}
     env:
       # Optional signing/notarization secrets (macOS). If MACOS_CERTIFICATE is not set,
