@@ -45,8 +45,8 @@ jobs:
         run: |
           file dist/bin/structure dist/library/neighbor/neighbor
           if [ "$(uname -s)" = "Darwin" ]; then
-            lipo -verify_arch arm64 x86_64 dist/bin/structure
-            lipo -verify_arch arm64 x86_64 dist/library/neighbor/neighbor
+            lipo dist/bin/structure -verify_arch arm64 x86_64
+            lipo dist/library/neighbor/neighbor -verify_arch arm64 x86_64
           fi
           (cd dist && ./bin/structure 2>&1 | head -5) || true
           unzip -p dist/Structure.jar META-INF/MANIFEST.MF | grep 'Main-Class: RunStructure'
