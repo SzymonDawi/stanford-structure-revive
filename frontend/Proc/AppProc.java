@@ -15,7 +15,7 @@ import Obj.NSimObj;
 import Obj.PlotData;
 
 public class AppProc extends Thread {
-	private String appName;
+	private String[] command;
 	private String str;
 	private Process proc; // the running process
 
@@ -60,10 +60,10 @@ public class AppProc extends Thread {
 	private boolean controlGui;
 	
 
-	public AppProc(String name, MainFrame target, ProjTree projTree,
+	public AppProc(String[] command, MainFrame target, ProjTree projTree,
 			NSimObj sim, boolean controlGui) {
 
-		appName = name;
+		this.command = command;
 		this.controlGui = controlGui;
 		this.target = target;
 		this.sim = sim;
@@ -166,7 +166,11 @@ public class AppProc extends Thread {
 	public void run() {
 		try {
 			String str;
-			proc = Runtime.getRuntime().exec(appName);
+			// Argument array (not one string) so paths containing spaces survive.
+			// Run in the writable data folder: the kernel appends to seed.txt in its
+			// working directory (input/output paths it is given are absolute).
+			proc = new ProcessBuilder(command)
+					.directory(Util.AppPaths.dataDir()).start();
 			BufferedReader proc_in = new BufferedReader(new InputStreamReader(
 					proc.getInputStream()));
 			

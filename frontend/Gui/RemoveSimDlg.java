@@ -43,8 +43,8 @@ public class RemoveSimDlg extends JDialog implements ActionListener {
 		JScrollPane rightPane = new JScrollPane(select);
 		rightPane.setPreferredSize(new Dimension(180, 250));
 
-		leftButton = new JButton(new ImageIcon("images/left.gif"));
-		rightButton = new JButton(new ImageIcon("images/right.gif"));
+		leftButton = new JButton(new ImageIcon(Util.AppPaths.image("left.gif")));
+		rightButton = new JButton(new ImageIcon(Util.AppPaths.image("right.gif")));
 		leftButton.setActionCommand("left");
 		JPanel b1 = new JPanel();
 		b1.add(leftButton);

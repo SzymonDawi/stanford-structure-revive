@@ -45,7 +45,7 @@ public class ta_scroll implements ActionListener {
 	public ta_scroll() { // Constructor
 		String license = "";
 
-		String noteFile = "library/neighbor/NOTE";
+		String noteFile = Util.AppPaths.resource("library/neighbor/NOTE").getPath();
 
 		try {
 			BufferedReader reader = new BufferedReader(new FileReader(noteFile));
@@ -61,7 +61,7 @@ public class ta_scroll implements ActionListener {
 			System.out.println(e);
 		}
 
-		String copyrightFile = "library/neighbor/COPYRIGHT";
+		String copyrightFile = Util.AppPaths.resource("library/neighbor/COPYRIGHT").getPath();
 
 		try {
 			BufferedReader reader = new BufferedReader(new FileReader(

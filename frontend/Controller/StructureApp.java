@@ -143,7 +143,7 @@ public class StructureApp {
 		frame.getContentPane().add("North", mainFrame.getToolBar());
 		mainFrame.updateUI(0);
 		frame.setIconImage(Toolkit.getDefaultToolkit().getImage(
-				"images/icon.jpeg"));
+				Util.AppPaths.image("icon.jpeg")));
 		// show it!!
 		frame.pack();
 		frame.setSize(screenWidth, screenHeight);
@@ -563,10 +563,9 @@ public class StructureApp {
 		currSim.writeParamFile();
 		runningSim = currSim;
 
-		String execmd = "bin/structure -m ";
-		String cmdStr = new String(execmd + "\"" + currSim.getParamFile()
-				+ "\"" + " -e " + "\"" + currSim.getExtraFile() + "\"");
-		currThread = new AppProc(cmdStr, mainFrame, projTree, currSim, true);
+		String[] cmd = { Util.AppPaths.kernel(), "-m", currSim.getParamFile(),
+				"-e", currSim.getExtraFile() };
+		currThread = new AppProc(cmd, mainFrame, projTree, currSim, true);
 		currThread.start();
 		return true;
 	}
@@ -591,7 +590,7 @@ public class StructureApp {
 					} else {
 						JOptionPane.showMessageDialog(null, 
 								"Could not create files neccessary for plotting, check write permissions\n" +
-								"in the folder \"library/neighbor/plots\" in the structure directory."
+								"in the folder \"" + Util.AppPaths.plotsDir() + "\"."
 								,
 								"Error", JOptionPane.ERROR_MESSAGE);
 					}
@@ -603,7 +602,7 @@ public class StructureApp {
 			}
 		} else {
 			JOptionPane.showMessageDialog(null, 
-					"Cannot write to folder \"library/neighbor/plots\" in the structure directory, \n" +
+					"Cannot write to folder \"" + Util.AppPaths.plotsDir() + "\", \n" +
 					"please modify write permissions on the folder to use the Tree plot.", 
 					"Error", JOptionPane.ERROR_MESSAGE);
 		
