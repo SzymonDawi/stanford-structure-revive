@@ -92,11 +92,9 @@ the script are set; without them it produces an unsigned app for local use.
 
 ### Releases
 
-Pushing a tag such as `v2.3.4-1` builds both platforms on GitHub Actions and attaches the `.dmg`
-and Linux archive to a GitHub Release. Builds can also be started by hand from the **Actions**
-tab. macOS signing and notarization use these repository secrets: `MACOS_CERTIFICATE`,
-`MACOS_CERTIFICATE_PASSWORD`, `MACOS_SIGN_IDENTITY`, `APPLE_ID`, `APPLE_TEAM_ID`,
-`APPLE_APP_PASSWORD`.
+Pushing a tag such as `v1.0.0` builds both platforms on GitHub Actions and attaches the `.dmg`
+and Linux archive to a GitHub Release (macOS requires plain numeric versions: `vX.Y.Z`). Builds
+can also be started by hand from the **Actions** tab.
 
 ## What changed from the original 2.3.4 sources
 
